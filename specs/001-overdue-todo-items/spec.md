@@ -8,6 +8,12 @@
 
 **Input**: User description: "Support for Overdue Todo Items"
 
+## Clarifications
+
+### Session 2026-08-20
+
+- Q: Should overdue status use the todo user's local calendar date in the browser, rather than the backend or server calendar date? -> A: Use the user's local calendar date in the browser.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Identify overdue todos (Priority: P1)
@@ -109,6 +115,8 @@ color perception.
   status or due date changes.
 - **FR-008**: The system MUST preserve overdue treatment after todos are reloaded from
   the existing todo storage.
+- **FR-008a**: The system MUST compare due dates with the user's local calendar date
+  when determining overdue status.
 - **FR-009**: The feature MUST include automated tests covering date-boundary logic,
   completion status, missing dates, invalid dates, and overdue status display.
 - **FR-010**: The feature MUST preserve existing todo creation, editing, deletion,
@@ -138,8 +146,9 @@ color perception.
 
 ## Assumptions
 
-- Today's date is evaluated using the user's current calendar date, not an exact time
-  threshold, so a todo due today is not overdue throughout that calendar day.
+- Today's date is evaluated using the user's local calendar date in the browser, not an
+  exact time threshold or the backend/server calendar date, so a todo due today is not
+  overdue throughout that calendar day.
 - Existing todo records expose an optional due date and a completion status that can be
   read when the list is displayed.
 - Overdue status is derived at display and interaction time rather than persisted as a

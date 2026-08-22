@@ -188,6 +188,28 @@ describe('App Component', () => {
     });
   });
 
+  test('edits a todo through the API and updates the list', async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByText('Learn React')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByLabelText('Edit "Learn React"'));
+    fireEvent.change(screen.getByLabelText('Edit todo title'), { target: { value: 'Updated React' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => expect(screen.getByText('Updated React')).toBeInTheDocument());
+  });
+
+  test('deletes a todo after confirming in the app dialog', async () => {
+    window.confirm = jest.fn(() => true);
+    render(<App />);
+    await waitFor(() => expect(screen.getByText('Learn React')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByLabelText('Delete "Learn React"'));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
+    await waitFor(() => expect(screen.queryByText('Learn React')).not.toBeInTheDocument());
+  });
+
   test('handles API error when fetching todos', async () => {
     server.use(
       rest.get('/api/todos', (req, res, ctx) => {
@@ -232,4 +254,36 @@ describe('App Component', () => {
     fireEvent.click(themToggleAfter);
     expect(localStorage.getItem('todoAppTheme')).toBe('light');
   });
+
+    test('recalculates overdue status after reloading persisted todos', async () => {
+      const persistedTodos = [
+        {
+          id: 9,
+          title: 'Persisted overdue todo',
+          dueDate: '2026-08-15',
+          completed: 0,
+          createdAt: '2026-08-15T00:00:00Z'
+        }
+      ];
+
+      server.use(
+        rest.get('/api/todos', (req, res, ctx) => res(ctx.status(200), ctx.json(persistedTodos)))
+      );
+
+      const firstRender = render(<App />);
+      await waitFor(() => {
+        expect(screen.getByText('Persisted overdue todo')).toBeInTheDocument();
+        expect(screen.getByLabelText('Overdue')).toBeInTheDocument();
+        expect(document.querySelector('.todo-card')).toHaveClass('overdue');
+      });
+
+      firstRender.unmount();
+      render(<App />);
+
+      await waitFor(() => {
+        expect(screen.getByText('Persisted overdue todo')).toBeInTheDocument();
+        expect(screen.getByLabelText('Overdue')).toBeInTheDocument();
+        expect(document.querySelector('.todo-card')).toHaveClass('overdue');
+      });
+    });
 });

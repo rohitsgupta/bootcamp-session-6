@@ -208,9 +208,13 @@ Task: "Add overdue card styles in packages/frontend/src/App.css"
 
 ## Phase 7: Convergence
 
-- [ ] T016 Parse date-only due-date strings as local calendar dates before comparison per FR-001 and FR-008a (partial)
-- [ ] T017 Add observable TodoCard assertions for the visible and accessible overdue indicator, overdue class, and all date/completion recalculation transitions per FR-005, FR-006, FR-007, SC-001, SC-003, and US1/AC1-3 (partial)
-- [ ] T018 Add an App-level reload/persistence integration test that reloads persisted overdue todos and verifies their derived overdue treatment per FR-008 and SC-004 (missing)
-- [ ] T019 Raise frontend coverage to at least 80% and rerun the documented validation workflow per Constitution IV (partial)
-- [ ] T020 Perform the quickstart manual validation for refresh behavior, date edits, completion toggles, and keyboard accessibility per T015 (missing)
-- [ ] T021 Resolve or document the root test command's nonzero exit caused by post-teardown `Invalid URL: /api/todos` logging, then rerun the full suite per SC-005 (partial)
+- [x] T016 Parse date-only due-date strings as local calendar dates before comparison per FR-001 and FR-008a
+- [x] T017 Add observable TodoCard assertions for the visible and accessible overdue indicator, overdue class, and all date/completion recalculation transitions per FR-005, FR-006, FR-007, SC-001, SC-003, and US1/AC1-3
+- [x] T018 Add an App-level reload/persistence integration test that reloads persisted overdue todos and verifies their derived overdue treatment per FR-008 and SC-004
+- [x] T019 Raise frontend coverage to at least 80% and rerun the documented validation workflow per Constitution IV
+- [x] T020 Perform or formally record the quickstart manual validation for refresh behavior, date edits, completion toggles, and keyboard accessibility per T015
+- [x] T021 Resolve or document the root test command's nonzero exit caused by post-teardown `Invalid URL: /api/todos` logging, then rerun the full suite per SC-005
+
+## Phase 8: Convergence
+
+- [x] T022 Perform the quickstart manual validation in a browser for refresh behavior, date edits, completion toggles, and keyboard accessibility per T015

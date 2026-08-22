@@ -13,10 +13,10 @@ import {
 
 describe('Date Utilities', () => {
   // Mock Date.now() to have consistent test behavior
-  const MOCK_TODAY = new Date('2026-08-22'); // Friday
-  const MOCK_YESTERDAY = new Date('2026-08-21'); // Thursday
-  const MOCK_TOMORROW = new Date('2026-08-23'); // Saturday
-  const MOCK_PAST_DATE = new Date('2026-08-15'); // Past week
+    const MOCK_TODAY = new Date(2026, 7, 22); // Friday
+    const MOCK_YESTERDAY = new Date(2026, 7, 21); // Thursday
+    const MOCK_TOMORROW = new Date(2026, 7, 23); // Saturday
+    const MOCK_PAST_DATE = new Date(2026, 7, 15); // Past week
 
   beforeEach(() => {
     jest.useFakeTimers();
@@ -41,7 +41,7 @@ describe('Date Utilities', () => {
 
   describe('normalizeDateToLocalCalendarDate()', () => {
     it('normalizes Date objects to start of day', () => {
-      const dateWithTime = new Date('2026-08-22T14:30:45');
+      const dateWithTime = new Date(2026, 7, 22, 14, 30, 45);
       const normalized = normalizeDateToLocalCalendarDate(dateWithTime);
       expect(normalized.getHours()).toBe(0);
       expect(normalized.getMinutes()).toBe(0);
@@ -55,8 +55,18 @@ describe('Date Utilities', () => {
       expect(normalized.getFullYear()).toBe(2026);
     });
 
+    it('preserves date-only values as local calendar dates', () => {
+      const normalized = normalizeDateToLocalCalendarDate('2026-01-02');
+
+      expect(normalized).toEqual(new Date(2026, 0, 2));
+    });
+
+    it('returns null for a date-only value that rolls into another calendar date', () => {
+      expect(normalizeDateToLocalCalendarDate('2026-02-30')).toBeNull();
+    });
+
     it('parses ISO format string', () => {
-      const normalized = normalizeDateToLocalCalendarDate('2026-08-22T00:00:00Z');
+      const normalized = normalizeDateToLocalCalendarDate('2026-08-22T12:00:00Z');
       expect(normalized).not.toBeNull();
       expect(normalized.getDate()).toBe(22);
     });
@@ -103,7 +113,7 @@ describe('Date Utilities', () => {
   describe('isOverdue()', () => {
     describe('Incomplete todos:', () => {
       it('returns true for past due date', () => {
-        const todo = { dueDate: MOCK_PAST_DATE, completed: false };
+          const todo = { dueDate: '2026-08-15T12:00:00Z', completed: false };
         expect(isOverdue(todo)).toBe(true);
       });
 
@@ -246,8 +256,8 @@ describe('Date Utilities', () => {
     });
 
     it('treats dates with different times as same calendar day', () => {
-      const morningDate = new Date('2026-08-15T08:00:00');
-      const eveningDate = new Date('2026-08-15T20:00:00');
+      const morningDate = new Date(2026, 7, 15, 8);
+      const eveningDate = new Date(2026, 7, 15, 20);
       expect(isOverdue({ dueDate: morningDate, completed: false })).toBe(true);
       expect(isOverdue({ dueDate: eveningDate, completed: false })).toBe(true);
     });

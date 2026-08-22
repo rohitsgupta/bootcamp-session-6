@@ -31,10 +31,24 @@ export const normalizeDateToLocalCalendarDate = (dueDateInput) => {
       return null;
     }
 
-    // Parse ISO format or YYYY-MM-DD
-    const parsed = new Date(trimmed);
+    // Parse date-only values as local calendar dates; Date parses them as UTC.
+    const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+    const parsed = dateOnlyMatch
+      ? new Date(
+          Number(dateOnlyMatch[1]),
+          Number(dateOnlyMatch[2]) - 1,
+          Number(dateOnlyMatch[3])
+        )
+      : new Date(trimmed);
     if (isNaN(parsed.getTime())) {
       return null; // Invalid date string
+    }
+
+    if (dateOnlyMatch
+      && (parsed.getFullYear() !== Number(dateOnlyMatch[1])
+        || parsed.getMonth() !== Number(dateOnlyMatch[2]) - 1
+        || parsed.getDate() !== Number(dateOnlyMatch[3]))) {
+      return null;
     }
 
     dateObj = parsed;

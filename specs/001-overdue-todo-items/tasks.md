@@ -43,7 +43,8 @@ dates and verify only the incomplete past-date card receives overdue treatment.
 
 ### Tests for User Story 1
 
-- [ ] T004 [P] [US1] Add TodoCard display tests for overdue, today, future, missing, and invalid due dates in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
+- [ ] T004 [P] [US1] Add TodoCard display tests for past, today, future, missing, and invalid due dates in `packages/frontend/src/components/__tests__/TodoCard.test.js`. Explicitly cover invalid-date edge cases (e.g., `due_date: "not-a-date"`, `due_date: null`, `due_date: undefined`) to satisfy SC-001 requirement for 100% overdue determination case coverage.
+- [ ] T004.5 [P] [US1] Add TodoCard display tests for due-date edit transitions (past→future, future→past, today→past) to verify overdue status recalculates when a todo's due date is changed, satisfying FR-007 recalculation requirement in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
 
 ### Implementation for User Story 1
 
@@ -69,6 +70,7 @@ the existing handler flow, and verify overdue treatment appears only while incom
 ### Implementation for User Story 2
 
 - [ ] T009 [US2] Verify the completed flag passed to `packages/frontend/src/components/TodoCard.js` suppresses overdue treatment without changing toggle, edit, or persistence handlers.
+- [ ] T009.5 [US2] Add integration test verifying that editing a completed todo's due date (e.g., from past to future) maintains the no-overdue state, and editing an incomplete todo's due date recalculates overdue status in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
 
 **Checkpoint**: User Stories 1 and 2 work together without marking completed work as
 overdue or changing existing CRUD behavior.
@@ -87,7 +89,7 @@ content contains an overdue status indicator independent of CSS color.
 
 ### Implementation for User Story 3
 
-- [ ] T011 [US3] Add an accessible overdue status element or label in `packages/frontend/src/components/TodoCard.js` without removing existing checkbox, edit, delete, or focus semantics.
+- [ ] T011 [US3] Add an accessible overdue status element or label in `packages/frontend/src/components/TodoCard.js` using `aria-label="Overdue"` or equivalent ARIA attribute on the overdue indicator element to ensure screen-reader perceivability (satisfying Constitution Principle III). Do not remove existing checkbox, edit, delete, or focus semantics.
 - [ ] T012 [US3] Verify overdue contrast and light/dark theme behavior in `packages/frontend/src/App.css` and preserve the existing responsive card layout.
 
 **Checkpoint**: All three user stories are independently validated, with overdue state
@@ -99,6 +101,7 @@ available without relying on color perception.
 
 - [ ] T013 [P] Run the focused frontend test suite from `packages/frontend/package.json` and confirm all overdue and existing component tests pass.
 - [ ] T014 Run the full repository test suite with the root `package.json` scripts and document any unrelated pre-existing failures in the implementation review.
+- [ ] T014.5 [P] Add automated integration test for todo persistence and reload: mock localStorage, render the todo list with overdue todos, simulate a page refresh (clear and reload todos from storage), and verify overdue status is correctly recalculated post-reload in `packages/frontend/src/components/__tests__/App.test.js` (satisfies SC-004 and FR-008).
 - [ ] T015 [P] Run `quickstart.md` manual validation for refresh behavior, date edits, completion toggles, and keyboard accessibility.
 
 ## Dependencies & Execution Order
@@ -127,12 +130,13 @@ available without relying on color perception.
 
 - T002 can be prepared in parallel with T001 because it touches only the date-test
   fixture file; T003 begins after the test contract is established.
-- After T003, T004 can be written before T005/T006; T005 and T006 touch different
+- After T003, T004 and T004.5 can be written in parallel before T005/T006; T005 and T006 touch different
   files and can proceed in parallel once the display contract is agreed.
 - T007 and T008 touch different test files and can run in parallel after US1.
+- T009 and T009.5 can run in sequence (T009.5 depends on T009 implementation insights).
 - T010 can be written in parallel with review of T009, while T011 and T012 touch
   different implementation surfaces.
-- T013 and T015 can run in parallel after implementation; T014 follows the focused
+- T013, T014, T014.5, and T015 can run in parallel after implementation; T014 follows the focused
   suite when the repository is ready for full validation.
 
 ## Parallel Example: User Story 1

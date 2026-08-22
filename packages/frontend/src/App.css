@@ -334,6 +334,41 @@ p {
   color: var(--success-color);
 }
 
+/* Overdue Todo Card Styling (T006) */
+.todo-card.overdue {
+  border-left: 4px solid var(--danger-color);
+  background-color: var(--bg-surface);
+}
+
+.todo-card.overdue:hover {
+  border-left: 4px solid var(--danger-color);
+  background-color: var(--bg-primary);
+}
+
+.todo-card.overdue .todo-title {
+  color: var(--text-primary);
+}
+
+.todo-overdue-indicator {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-bottom: 4px;
+  background-color: var(--danger-color);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.todo-card.overdue.completed .todo-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: var(--success-color);
+}
+
 .todo-checkbox {
   width: 20px;
   height: 20px;

@@ -21,14 +21,14 @@ validated as an incremental slice.
 **Purpose**: Confirm the existing frontend test and styling surfaces; no new project
 initialization or dependency is required.
 
-- [ ] T001 Confirm the existing Jest and React Testing Library commands in `packages/frontend/package.json` and use the existing `packages/frontend/src/setupTests.js` test environment.
+- [x] T001 Confirm the existing Jest and React Testing Library commands in `packages/frontend/package.json` and use the existing `packages/frontend/src/setupTests.js` test environment.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
 **Purpose**: Establish the shared date semantics required by all user stories.
 
-- [ ] T002 [P] Add deterministic local-calendar-date test fixtures and date-boundary helpers in `packages/frontend/src/utils/__tests__/dateUtils.test.js`.
-- [ ] T003 Add the pure overdue calculation contract and invalid-date behavior to `packages/frontend/src/utils/dateUtils.js`, using normalized local calendar dates and no persisted state.
+- [x] T002 [P] Add deterministic local-calendar-date test fixtures and date-boundary helpers in `packages/frontend/src/utils/__tests__/dateUtils.test.js`.
+- [x] T003 Add the pure overdue calculation contract and invalid-date behavior to `packages/frontend/src/utils/dateUtils.js`, using normalized local calendar dates and no persisted state.
 
 **Checkpoint**: The shared overdue predicate is independently testable before card UI
 work begins.
@@ -43,13 +43,13 @@ dates and verify only the incomplete past-date card receives overdue treatment.
 
 ### Tests for User Story 1
 
-- [ ] T004 [P] [US1] Add TodoCard display tests for past, today, future, missing, and invalid due dates in `packages/frontend/src/components/__tests__/TodoCard.test.js`. Explicitly cover invalid-date edge cases (e.g., `due_date: "not-a-date"`, `due_date: null`, `due_date: undefined`) to satisfy SC-001 requirement for 100% overdue determination case coverage.
-- [ ] T004.5 [P] [US1] Add TodoCard display tests for due-date edit transitions (past→future, future→past, today→past) to verify overdue status recalculates when a todo's due date is changed, satisfying FR-007 recalculation requirement in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
+- [x] T004 [P] [US1] Add TodoCard display tests for past, today, future, missing, and invalid due dates in `packages/frontend/src/components/__tests__/TodoCard.test.js`. Explicitly cover invalid-date edge cases (e.g., `due_date: "not-a-date"`, `due_date: null`, `due_date: undefined`) to satisfy SC-001 requirement for 100% overdue determination case coverage.
+- [x] T004.5 [P] [US1] Add TodoCard display tests for due-date edit transitions (past→future, future→past, today→past) to verify overdue status recalculates when a todo's due date is changed, satisfying FR-007 recalculation requirement in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Use the overdue predicate in `packages/frontend/src/components/TodoCard.js` and render a visible `Overdue` indicator only for qualifying todos.
-- [ ] T006 [US1] Add distinct overdue card, title, due-date, and status styles using existing theme tokens in `packages/frontend/src/App.css`.
+- [x] T005 [US1] Use the overdue predicate in `packages/frontend/src/components/TodoCard.js` and render a visible `Overdue` indicator only for qualifying todos.
+- [x] T006 [US1] Add distinct overdue card, title, due-date, and status styles using existing theme tokens in `packages/frontend/src/App.css`.
 
 **Checkpoint**: User Story 1 is independently functional and users can identify
 overdue incomplete todos without comparing dates manually.
@@ -64,13 +64,13 @@ the existing handler flow, and verify overdue treatment appears only while incom
 
 ### Tests for User Story 2
 
-- [ ] T007 [US2] Add TodoCard tests proving completed past-due todos do not show `Overdue` and that completion-state changes recalculate presentation in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
-- [ ] T008 [US2] Add TodoList regression coverage for mixed completed and incomplete overdue records in `packages/frontend/src/components/__tests__/TodoList.test.js`.
+- [x] T007 [US2] Add TodoCard tests proving completed past-due todos do not show `Overdue` and that completion-state changes recalculate presentation in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
+- [x] T008 [US2] Add TodoList regression coverage for mixed completed and incomplete overdue records in `packages/frontend/src/components/__tests__/TodoList.test.js`.
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Verify the completed flag passed to `packages/frontend/src/components/TodoCard.js` suppresses overdue treatment without changing toggle, edit, or persistence handlers.
-- [ ] T009.5 [US2] Add integration test verifying that editing a completed todo's due date (e.g., from past to future) maintains the no-overdue state, and editing an incomplete todo's due date recalculates overdue status in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
+- [x] T009 [US2] Verify the completed flag passed to `packages/frontend/src/components/TodoCard.js` suppresses overdue treatment without changing toggle, edit, or persistence handlers.
+- [x] T009.5 [US2] Add integration test verifying that editing a completed todo's due date (e.g., from past to future) maintains the no-overdue state, and editing an incomplete todo's due date recalculates overdue status in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
 
 **Checkpoint**: User Stories 1 and 2 work together without marking completed work as
 overdue or changing existing CRUD behavior.
@@ -85,12 +85,12 @@ content contains an overdue status indicator independent of CSS color.
 
 ### Tests for User Story 3
 
-- [ ] T010 [US3] Add accessibility-focused assertions for the visible overdue label and accessible card content in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
+- [x] T010 [US3] Add accessibility-focused assertions for the visible overdue label and accessible card content in `packages/frontend/src/components/__tests__/TodoCard.test.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T011 [US3] Add an accessible overdue status element or label in `packages/frontend/src/components/TodoCard.js` using `aria-label="Overdue"` or equivalent ARIA attribute on the overdue indicator element to ensure screen-reader perceivability (satisfying Constitution Principle III). Do not remove existing checkbox, edit, delete, or focus semantics.
-- [ ] T012 [US3] Verify overdue contrast and light/dark theme behavior in `packages/frontend/src/App.css` and preserve the existing responsive card layout.
+- [x] T011 [US3] Add an accessible overdue status element or label in `packages/frontend/src/components/TodoCard.js` using `aria-label="Overdue"` or equivalent ARIA attribute on the overdue indicator element to ensure screen-reader perceivability (satisfying Constitution Principle III). Do not remove existing checkbox, edit, delete, or focus semantics.
+- [x] T012 [US3] Verify overdue contrast and light/dark theme behavior in `packages/frontend/src/App.css` and preserve the existing responsive card layout.
 
 **Checkpoint**: All three user stories are independently validated, with overdue state
 available without relying on color perception.
@@ -99,9 +99,9 @@ available without relying on color perception.
 
 **Purpose**: Run the documented validation workflow and protect existing behavior.
 
-- [ ] T013 [P] Run the focused frontend test suite from `packages/frontend/package.json` and confirm all overdue and existing component tests pass.
-- [ ] T014 Run the full repository test suite with the root `package.json` scripts and document any unrelated pre-existing failures in the implementation review.
-- [ ] T014.5 [P] Add automated integration test for todo persistence and reload: mock localStorage, render the todo list with overdue todos, simulate a page refresh (clear and reload todos from storage), and verify overdue status is correctly recalculated post-reload in `packages/frontend/src/components/__tests__/App.test.js` (satisfies SC-004 and FR-008).
+- [x] T013 [P] Run the focused frontend test suite from `packages/frontend/package.json` and confirm all overdue and existing component tests pass.
+- [x] T014 Run the full repository test suite with the root `package.json` scripts and document any unrelated pre-existing failures in the implementation review.
+- [x] T014.5 [P] Add automated integration test for todo persistence and reload: mock localStorage, render the todo list with overdue todos, simulate a page refresh (clear and reload todos from storage), and verify overdue status is correctly recalculated post-reload in `packages/frontend/src/components/__tests__/App.test.js` (satisfies SC-004 and FR-008).
 - [ ] T015 [P] Run `quickstart.md` manual validation for refresh behavior, date edits, completion toggles, and keyboard accessibility.
 
 ## Dependencies & Execution Order
